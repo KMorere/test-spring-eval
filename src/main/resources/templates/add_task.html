@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Add Task</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+    <div class="col-md-4 col-xs-8">
+        <div class="panel panel-primary">
+            <div class="panel-heading">Add a new task</div>
+
+            <div class="panel-body">
+                <form th:action="@{/save}" th:object="${task}" method="post">
+                    <div class="form-group">
+                        <label class="control-label">
+                            Title :
+                            <input class="form-control" type="text" name="title">
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">
+                            Description :
+                            <input class="form-control" type="text" name="description">
+                        </label>
+                    </div>
+                    <label>
+                        Date :
+                        <input type="date" th:field="*{date}">
+                    </label>
+                    <div class="form-group">
+                        <label class="control-label">
+                            Tag :
+                            <select name="tag">
+                                <option th:each="c:${tags}" th:value="${c.id}" th:text="${c.title}"></option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
